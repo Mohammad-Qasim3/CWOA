@@ -70,12 +70,6 @@ def tent_map(n):
             x = 2 - 2 * x
         
         outputs.append(x)
-    #print("Input", inputs)
-    #print("Output", outputs)
-    #plt.plot(inputs, outputs)
-    #plt.show()
-    #plt.plot(x_input, outputs)
-    #plt.show()
     return list(outputs)
 
 def ImprovedCircleChaotic_map(Dim):
@@ -89,12 +83,6 @@ def ImprovedCircleChaotic_map(Dim):
         xxx = (xxx + 0.4204 - (0.0305 / math.pi) * math.sin(2 * math.pi * xxx)) % 1
         YY[i] = xxx
 
-    #print(YY)
-    #plt.plot(Y, YY)
-    #plt.show()
-    #plt.plot(X, YY)
-    #plt.show()
     return list(YY)
 #example
 #tent_map(2048)
-#ImprovedCircleChaotic_map(2048)
