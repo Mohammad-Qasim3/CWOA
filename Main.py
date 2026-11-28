@@ -19,54 +19,6 @@ def TF2(x):
     x = numpy.array(x)
     return list(1 / (1 + numpy.exp(-x)))
 
-def TF3(x):
-    x = numpy.array(x)
-    return 1 / (1 + numpy.exp(-(x/2)))
-
-def TF4(x):
-    x = numpy.array(x)
-    return 1 / (1 + numpy.exp(-(x/3)))
-
-def TF5(x):
-    VectorLength = len(x)
-    y = [0]*VectorLength
-    for i in range(VectorLength):
-        y[i] = abs(math.erf(x[i]))
-    return y
-       
-def TF6(x):
-    x = numpy.array(x)
-    return abs(numpy.tanh(x))
-
-def TF7(x):
-    x = numpy.array(x)
-    return abs(x / numpy.sqrt(1+ x*x))
-
-def TF8(x):
-    x = numpy.array(x)
-    return abs((2/math.pi)*numpy.arctan((math.pi/2)*x))
-
-def TF9(x):
-    x = numpy.array(x)
-    return 1 / (1 + numpy.exp(-(2*x/5)))
-
-def TF10(x):
-    x = numpy.array(x)
-    return list(1 / (1 + numpy.exp(-x/5)))
-    
-
-def TF11(x):
-    x = numpy.array(x)
-    return 1 / (1 + numpy.exp(-(x/10)))
-
-def TF12(x):
-    x = numpy.array(x)
-    return 1 / (1 + numpy.exp(-(x/15)))
-
-def TF13(x):
-    x = numpy.array(x)
-    return (2) * abs (pow(x,4))
-
 
 #Defining Discretization Function
 '''def Discretization(Y):
@@ -251,7 +203,6 @@ for i in range(AvgIndex):
         BP4 = best_pos4
         BLoss4 = md4.convergence
         
-    
     print("First Transfer Function for GWO")
     TF = TF1
     md5 = GWO(objf,lb,ub,Dim, pop_size,Max_iter, ETC, TF)
@@ -279,111 +230,7 @@ for i in range(AvgIndex):
         BF6 = best_fit6
         BP6 = best_pos6
         BLoss6 = md6.convergence
-        '''
-
-    print("First Transfer Function for MFO")
-    TF = TF1
-    md7 = MFO(objf,lb,ub,Dim, pop_size, Max_iter, ETC, TF)
-    best_fit7=md7.best
-    best_pos7=md7.bestIndividual
-    #best_pos7, best_fit7, list_loss7 = md7.train()
-    # return : the global best solution, the fitness of global best solution and the loss of training process in each epoch/iteration
-    Loss7.append(list(md7.convergence))
-    AF7.append(best_fit7)
-    if best_fit7 < BF7:
-        BF7 = best_fit7
-        BP7 = best_pos7
-        BLoss7 = md7.convergence
-
-    print("Second Transfer Function for MFO")
-    TF = TF2
-    md8 = MFO(objf,lb,ub,Dim, pop_size,Max_iter, ETC, TF)
-    best_fit8=md8.best
-    best_pos8=md8.bestIndividual
-    #best_pos8, best_fit8, list_loss8 = md8.train()
-    # return : the global best solution, the fitness of global best solution and the loss of training process in each epoch/iteration
-    Loss8.append(list(md8.convergence))
-    AF8.append(best_fit8)
-    if best_fit8 < BF8:
-        BF8 = best_fit8
-        BP8 = best_pos8
-        BLoss8 = md8.convergence
         
-                
-    print("First Transfer Function for MFO")
-    TF = TF1
-    md9 = MFO(objf,lb,ub,Dim, pop_size,Max_iter, ETC, TF)
-    best_fit9=md9.best
-    best_pos9=md9.bestIndividual
-    #best_pos8, best_fit8, list_loss8 = md8.train()
-    # return : the global best solution, the fitness of global best solution and the loss of training process in each epoch/iteration
-    Loss9.append(list(md9.convergence))
-    AF9.append(best_fit9)
-    if best_fit9 < BF9:
-        BF9 = best_fit9
-        BP9 = best_pos9
-        BLoss9 = md9.convergence
-
-    print("Second Transfer Function for MFO")
-    TF = TF2
-    md10 = MFO(objf,lb,ub,Dim, pop_size,Max_iter, ETC, TF)
-    best_fit10=md10.best
-    best_pos10=md10.bestIndividual
-    #best_pos8, best_fit8, list_loss8 = md8.train()
-    # return : the global best solution, the fitness of global best solution and the loss of training process in each epoch/iteration
-    Loss10.append(list(md10.convergence))
-    AF10.append(best_fit10)
-    if best_fit10 < BF10:
-        BF10 = best_fit10
-        BP10 = best_pos10
-        BLoss10 = md10.convergence
-        
-
-    print("Third Transfer Function for HHO")
-    TF = TF3
-    md11 = HHO(objf,lb,ub,Dim, pop_size,Max_iter, ETC, TF)
-    best_fit11=md11.best
-    best_pos11=md11.bestIndividual
-    #best_pos8, best_fit8, list_loss8 = md8.train()
-    # return : the global best solution, the fitness of global best solution and the loss of training process in each epoch/iteration
-    Loss11.append(list(md11.convergence))
-    AF11.append(best_fit11)
-    if best_fit11 < BF11:
-        BF11 = best_fit11
-        BP11 = best_pos11
-        BLoss11 = md11.convergence
-
-    print("Fourth Transfer Function for HHO")
-    TF = TF4
-    md12 = HHO(objf,lb,ub,Dim, pop_size,Max_iter, ETC, TF)
-    best_fit12=md12.best
-    best_pos12=md12.bestIndividual
-    #best_pos8, best_fit8, list_loss8 = md8.train()
-    # return : the global best solution, the fitness of global best solution and the loss of training process in each epoch/iteration
-    Loss12.append(list(md12.convergence))
-    AF12.append(best_fit12)
-    if best_fit12 < BF12:
-        BF12 = best_fit12
-        BP12 = best_pos12
-        BLoss12 = md12.convergence
-        
-
-    print("Thirteenth Transfer Function")
-    TF = TF13
-    md13 = HHO(objf,lb,ub,Dim, pop_size,Max_iter, ETC, TF)
-    best_fit13=md13.best
-    best_pos13=md13.bestIndividual
-    #best_pos8, best_fit8, list_loss8 = md8.train()
-    # return : the global best solution, the fitness of global best solution and the loss of training process in each epoch/iteration
-    Loss13.append(list(md12.convergence))
-    AF13.append(best_fit13)
-    if best_fit13 < BF13:
-        BF13 = best_fit13
-        BP13 = best_pos13
-        BLoss13 = md13.convergence
-        
-'''
-
 Loss1 = column_sum(Loss1, AvgIndex)
 MF1 = statistics.mean(Loss1[5:])
 SD1 = statistics.stdev(Loss1[5:])
@@ -407,36 +254,6 @@ SD5 = statistics.stdev(Loss5)
 Loss6 = column_sum(Loss6, AvgIndex)
 MF6 = statistics.mean(Loss6)
 SD6 = statistics.stdev(Loss6)
-'''
-Loss7 = column_sum(Loss7, AvgIndex)
-MF7 = statistics.mean(Loss7)
-SD7 = statistics.stdev(Loss7)
-
-Loss8 = column_sum(Loss8, AvgIndex)
-MF8 = statistics.mean(Loss8)
-SD8 = statistics.stdev(Loss8)
-
-
-Loss9 = column_sum(Loss9, AvgIndex)
-MF9 = statistics.mean(Loss9)
-SD9 = statistics.stdev(Loss9)
-
-Loss10 = column_sum(Loss10, AvgIndex)
-MF10 = statistics.mean(Loss10)
-SD10 = statistics.stdev(Loss10)
-
-Loss11 = column_sum(Loss11, AvgIndex)
-MF11 = statistics.mean(Loss11)
-SD11 = statistics.stdev(Loss11)
-
-Loss12 = column_sum(Loss12, AvgIndex)
-MF12 = statistics.mean(Loss12)
-SD12 = statistics.stdev(Loss12)
-
-Loss13 = column_sum(Loss13, AvgIndex)
-MF13 = statistics.mean(AF13)
-SD13 = statistics.stdev(AF13)
-'''
 
 print("CWOA-S1", "Mean=", MF1, "SD=", SD1)
 print("CWOA-S2", "Mean=", MF2, "SD=", SD2)
@@ -446,18 +263,6 @@ print("BAT-S2", "Mean=", MF4, "SD=", SD4)
 
 print("GWO-S1", "Mean=", MF5, "SD=", SD5)
 print("GWO-S2", "Mean=", MF6, "SD=", SD6)
-
-#print("MFO-S1", "Mean=", MF7, "SD=", SD7)
-#print("MFO-S2", "Mean=", MF8, "SD=", SD8)
-
-#print("MFO-S1", "Mean=", MF9, "SD=", SD9)
-#print("MFO-S2", "Mean=", MF10, "SD=", SD10)
-
-#print("HHO-S3", "Mean=", MF11, "SD=", SD11)
-#print("HHO-S4", "Mean=", MF12, "SD=", SD12)
-#print("HHO-U", "Mean=", MF13, "SD=", SD13)
-
-
 
 #convergence curve
 
@@ -474,15 +279,6 @@ plt.plot(y, Loss4[5:])
 plt.plot(y, Loss5[5:])
 plt.plot(y, Loss6[5:])
 
-#plt.plot(y, Loss7[5:])
-#plt.plot(y, Loss8[5:])
-
-#plt.plot(y, Loss9[5:])
-#plt.plot(y, Loss10[5:])
-
-#plt.plot(y, Loss11[5:])
-#plt.plot(y, Loss12[5:])
-#plt.plot(y, Loss13[10:])
 
 plt.title( 'Convergence Curve', fontsize=12, fontweight = 'bold')
 plt.legend(['CWOA-S1', 'CWOA-S2', 'BAT-S1', 'BAT-S2','GWO-S1', 'GWO-S2'])
@@ -502,15 +298,7 @@ plt.plot(y, (BLoss4)[5:])
 
 plt.plot(y, (BLoss5)[5:])
 plt.plot(y, (BLoss6)[5:])
-#plt.plot(y, (BLoss7)[5:])
-#plt.plot(y, (BLoss8)[5:])
 
-#plt.plot(y, (BLoss9)[5:])
-#plt.plot(y, (BLoss10)[5:])
-#plt.plot(y, (BLoss11)[5:])
-#plt.plot(y, (BLoss12)[5:])
-
-#plt.plot(y, list(BLoss13)[10:])
 plt.title( 'Best Convergence Curve', fontsize=12, fontweight = 'bold')
 plt.legend(['CWOA-S1', 'CWOA-S2', 'BAT-S1', 'BAT-S2','GWO-S1', 'GWO-S2'])
 plt.show()
