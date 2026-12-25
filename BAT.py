@@ -1,9 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Thu May 26 02:00:55 2016
-
-@author: hossam
-"""
 import math
 import numpy
 import random
